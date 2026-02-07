@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: #000;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Interface HUD */
+.hud {
+    position: absolute;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* Crosshair 3D */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+}
+
+#crosshair::before,
+#crosshair::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(45deg, #ff0040, #ff4080);
+    box-shadow: 0 0 10px #ff0040;
+}
+
+#crosshair::before {
+    width: 3px;
+    height: 20px;
+    left: 18px;
+    top: 10px;
+}
+
+#crosshair::after {
+    width: 20px;
+    height: 3px;
+    left: 10px;
+    top: 18px;
+}
+
+/* HUD Principal */
+#mainHUD {
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, rgba(0, 20, 40, 0.9), rgba(0, 40, 80, 0.7));
+    border: 2px solid #00ffff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.stat-line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.stat-label {
+    width: 100px;
+    font-size: 12px;
+    color: #00ffff;
+}
+
+/* Barres de progression stylisées */
+.progress-bar {
+    width: 150px;
+    height: 20px;
+    background: linear-gradient(90deg, #001122, #002244);
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-left: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4080, #ff0040);
+    border-radius: 8px;
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill.health {
+    background: linear-gradient(90deg, #40ff40, #00ff00);
+}
+
+.progress-fill.ammo {
+    background: linear-gradient(90deg, #ffff40, #ffaa00);
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Minimap */
+#minimap {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(0, 40, 80, 0.9), rgba(0, 20, 40, 0.95));
+    border: 3px solid #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+    overflow: hidden;
+}
+
+#minimapCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+/* Messages de combat */
+#combatLog {
+    position: absolute;
+    bottom: 60px;
+    left: 20px;
+    width: 300px;
+    height: 150px;
+    background: linear-gradient(135deg, rgba(20, 0, 0, 0.9), rgba(40, 0, 0, 0.7));
+    border: 2px solid #ff4080;
+    border-radius: 10px;
+    padding: 10px;
+    overflow-y: auto;
+    backdrop-filter: blur(5px);
+}
+
+.combat-message {
+    color: #ffffff;
+    font-size: 11px;
+    margin-bottom: 5px;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+.combat-message.damage {
+    color: #ff4080;
+}
+
+.combat-message.kill {
+    color: #40ff40;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Instructions AZERTY */
+#instructions {
+    position: absolute;
+    top: 250px;
+    left: 20px;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 20, 20, 0.6));
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+    padding: 15px;
+    color: #00ffff;
+    font-size: 11px;
+    backdrop-filter: blur(5px);
+}
+
+.key {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    color: #ff4080;
+}
+
+/* Effet de tir */
+.muzzle-flash {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #ffff80, rgba(255, 255, 0, 0.3), transparent);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: flash 0.15s;
+}
+
+@keyframes flash {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+}
+
+/* Menu de démarrage */
+#startMenu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 20, 0.95), rgba(0, 20, 40, 0.9));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    backdrop-filter: blur(10px);
+}
+
+#startButton {
+    background: linear-gradient(45deg, #ff4080, #ff0040);
+    border: none;
+    color: white;
+    padding: 20px 40px;
+    font-size: 24px;
+    font-family: 'Orbitron', monospace;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255, 64, 128, 0.5);
+    transition: all 0.3s ease;
+    pointer-events: all;
+}
+
+#startButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(255, 64, 128, 0.8);
+}

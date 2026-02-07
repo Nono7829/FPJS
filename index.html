@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPJS</title>
+    <link rel="stylesheet" href="style.css">
+<body>
+    <div id="gameContainer">
+        <div id="startMenu">
+            <h1 style="color: #00ffff; font-size: 48px; margin-bottom: 30px; text-shadow: 0 0 20px rgba(0,255,255,0.5);">FPS 3D</h1>
+            <button id="startButton">COMMENCER LA MISSION</button>
+            <p style="color: #ffffff; margin-top: 20px; text-align: center;">Cliquez pour verrouiller la souris et commencer à jouer</p>
+        </div>
+        
+        <div class="hud" id="crosshair"></div>
+        
+        <div class="hud" id="mainHUD">
+            <div class="stat-line">
+                <span class="stat-label">VIE</span>
+                <div class="progress-bar">
+                    <div class="progress-fill health" id="healthBar" style="width: 100%"></div>
+                </div>
+                <span id="healthText" style="margin-left: 10px; color: #40ff40;">100</span>
+            </div>
+            <div class="stat-line">
+                <span class="stat-label">MUNITIONS</span>
+                <div class="progress-bar">
+                    <div class="progress-fill ammo" id="ammoBar" style="width: 100%"></div>
+                </div>
+                <span id="ammoText" style="margin-left: 10px; color: #ffaa00;">30/30</span>
+            </div>
+            <div class="stat-line">
+                <span class="stat-label">SCORE</span>
+                <span id="scoreText" style="margin-left: 10px; color: #ff4080; font-size: 16px;">0</span>
+            </div>
+            <div class="stat-line">
+                <span class="stat-label">ENNEMIS</span>
+                <span id="enemyCount" style="margin-left: 10px; color: #ff4080; font-size: 14px;">0</span>
+            </div>
+        </div>
+        
+        <div class="hud" id="minimap">
+            <canvas id="minimapCanvas" width="200" height="200"></canvas>
+        </div>
+        
+        <div class="hud" id="combatLog"></div>
+
+        <div class="hud" id="statusIndicator">
+            <div>Statut: <span id="status">En attente...</span></div>
+            <div>Souris: <span id="mouseStatus">Non verrouillée</span></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="main.js"></script>
